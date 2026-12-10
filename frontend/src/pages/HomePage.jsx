@@ -30,8 +30,8 @@ export default function HomePage({ navigate, categories, products, metalworkCoun
   return (
     <>
       <section className="bg-white border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 grid lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-7">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+          <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-sky-50 border border-sky-200 text-sky-800 text-xs font-semibold mb-5">
               <Building2 className="w-3.5 h-3.5" />
               Established 2017 • Authorized Wholesale Distributor
@@ -61,27 +61,6 @@ export default function HomePage({ navigate, categories, products, metalworkCoun
               >
                 <Phone className="w-4 h-4 text-sky-700" /> +91-8047832085
               </a>
-            </div>
-          </div>
-
-          <div className="lg:col-span-5 bg-slate-900 text-white rounded-2xl p-6 sm:p-8 shadow-lg">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-sky-400 mb-5">Corporate Snapshot</h2>
-            <div className="grid grid-cols-2 gap-4">
-              {[
-                { label: 'Year Established', value: '2017' },
-                { label: 'Product Catalog', value: `${products.length} Items` },
-                { label: 'Product Lines', value: `${categories.length} Categories` },
-                { label: 'Dispatch Mode', value: 'By Road (Pan-India)' },
-              ].map((stat) => (
-                <div key={stat.label} className="p-3.5 rounded-xl bg-slate-800/80 border border-slate-700/80">
-                  <div className="text-[11px] text-slate-400 uppercase tracking-wider">{stat.label}</div>
-                  <div className="mt-1 text-base font-bold text-white">{stat.value}</div>
-                </div>
-              ))}
-            </div>
-            <div className="mt-5 pt-5 border-t border-slate-800 flex items-center justify-between text-xs text-slate-300">
-              <span>Authorized Brands:</span>
-              <span className="font-semibold text-white">Legris • Metal Work • AIRpipe</span>
             </div>
           </div>
         </div>

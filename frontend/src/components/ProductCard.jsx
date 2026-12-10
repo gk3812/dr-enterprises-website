@@ -25,9 +25,9 @@ export default function ProductCard({ product, onViewSpecs, onGetQuote }) {
   return (
     <div className="bg-white rounded-xl border border-slate-200 hover:border-sky-500 hover:shadow-md overflow-hidden flex flex-col justify-between transition-all">
       <div>
-        <div className={`h-36 bg-gradient-to-br ${visual.bg} border-b border-slate-200 flex items-center justify-center relative`}>
+        <div className={`h-44 bg-gradient-to-br ${visual.bg} border-b border-slate-200 flex items-center justify-center relative overflow-hidden`}>
           {product.image_url ? (
-            <img src={product.image_url} alt={product.name} className="w-full h-full object-cover" />
+            <img src={product.image_url} alt={product.name} className="w-full h-full object-contain bg-white p-3" loading="lazy" />
           ) : (
             <div className="flex flex-col items-center gap-1.5">
               <Icon className={`w-10 h-10 ${visual.color}`} />

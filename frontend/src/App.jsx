@@ -20,6 +20,7 @@ import {
   ArrowRight,
   SlidersHorizontal,
 } from 'lucide-react';
+import { INITIAL_CATEGORIES, INITIAL_PRODUCTS } from './data/catalogData';
 
 const WHY_US = [
   {
@@ -56,13 +57,13 @@ const BRANDS = ['Legris', 'Parker Legris', 'Metal Work', 'AIRpipe', 'Indo-Air Co
 
 export default function App() {
   const [path, setPath] = useState(window.location.pathname);
-  const [categories, setCategories] = useState([]);
-  const [products, setProducts] = useState([]);
+  const [categories, setCategories] = useState(INITIAL_CATEGORIES);
+  const [products, setProducts] = useState(INITIAL_PRODUCTS);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedBrand, setSelectedBrand] = useState('all');
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
 
   const [form, setForm] = useState({
     name: '',
@@ -93,18 +94,20 @@ export default function App() {
 
   useEffect(() => {
     fetch('/api/categories')
-      .then((res) => res.json())
-      .then((data) => setCategories(data))
+      .then((res) => (res.ok && res.headers.get('content-type')?.includes('application/json') ? res.json() : null))
+      .then((data) => {
+        if (Array.isArray(data) && data.length > 0) setCategories(data);
+      })
       .catch(() => {});
   }, []);
 
   useEffect(() => {
-    setLoading(true);
     fetch('/api/products')
-      .then((res) => res.json())
-      .then((data) => setProducts(data))
-      .catch(() => {})
-      .finally(() => setLoading(false));
+      .then((res) => (res.ok && res.headers.get('content-type')?.includes('application/json') ? res.json() : null))
+      .then((data) => {
+        if (Array.isArray(data) && data.length > 0) setProducts(data);
+      })
+      .catch(() => {});
   }, []);
 
   const handleQuoteClick = (productName) => {

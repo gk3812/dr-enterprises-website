@@ -1,14 +1,15 @@
 const pool = require('../db');
 
 const FALLBACK_CATEGORIES = [
-  { id: 1, slug: 'pneumatic-fitting', name: 'Pneumatic Fitting', description: 'Authorized Wholesale Dealer of Metalwork Pneumatic Fitting and Legris Pneumatic Push Male Connector Fitting.' },
-  { id: 2, slug: 'frl-unit', name: 'FRL Unit', description: 'Authorized Wholesale Dealer of industrial FRL Units & Pressure Switches.' },
-  { id: 3, slug: 'polyurethane-pipe', name: 'Polyurethane Pipe', description: 'High-precision Legris Polyurethane Pipes for pneumatic fitting applications.' },
-  { id: 4, slug: 'pneumatic-cylinder', name: 'Pneumatic Cylinder', description: 'Stainless steel Pneumatic Air Cylinders & Rodless Cylinders.' },
+  { id: 1, slug: 'pneumatic-fitting', name: 'Pneumatic Fitting', description: 'Metalwork & Legris push-in fittings, brass series R/RL, stainless steel, and quick-release couplings.' },
+  { id: 2, slug: 'frl-unit', name: 'FRL Unit', description: 'Metalwork SYNTESI, SKILLAIR, NEW DEAL, ONE series FRL units, precision regulators & pressure switches.' },
+  { id: 3, slug: 'polyurethane-pipe', name: 'Polyurethane Pipe', description: 'High-precision Legris & AIRPipe LP Polyurethane tubing for pneumatic applications.' },
+  { id: 4, slug: 'pneumatic-cylinder', name: 'Pneumatic Cylinder', description: 'Metalwork ISO 15552, ISO 6432, Compact CMPC, Rodless, Grippers & Electrical Actuators.' },
   { id: 5, slug: 'oil-free-air-compressors', name: 'Oil Free Air Compressors', description: '100% oil-free water-cooled reciprocating high-pressure air compressors.' },
-  { id: 6, slug: 'legris-pneumatic-blow-gun', name: 'Pneumatic Blow Gun', description: 'Durable Legris Pneumatic Plastic Air Blow Guns for industrial cleaning.' },
-  { id: 7, slug: 'air-pipe', name: 'Air Pipe', description: 'Parker Legris Transair Aluminum Compressed Air Piping Systems.' },
-  { id: 8, slug: 'valves', name: 'Industrial Valves', description: 'Metalwork Solenoid Valves and Thread Angle Seat Valves.' },
+  { id: 6, slug: 'legris-pneumatic-blow-gun', name: 'Pneumatic Blow Gun', description: 'Durable Legris & AIRPipe LP Pneumatic Air Blow Guns and hose reels.' },
+  { id: 7, slug: 'air-pipe', name: 'Air Pipe', description: 'AIRpipe Aluminium Pipeline Network System, Parker Legris Transair & Aqua-Pipe.' },
+  { id: 8, slug: 'valves', name: 'Industrial Valves', description: 'Metalwork Series 70, NAMUR, EB 80 Valve Islands, Solenoid & Thread Angle Seat Valves.' },
+  { id: 9, slug: 'pneumatic-kits', name: 'Pneumatic Motion Kits', description: 'Pre-engineered Metalwork Kit Pneumatic Motion (PMC & PMR) assemblies.' },
 ];
 
 class CategoryModel {

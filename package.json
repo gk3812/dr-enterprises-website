@@ -1,0 +1,9 @@
+{
+  "name": "dr-enterprises",
+  "version": "1.0.0",
+  "description": "D.R Enterprises Full-Stack Website (React + Node.js MVC + MySQL)",
+  "scripts": {
+    "dev": "node dev.js",
+    "build": "npm --prefix frontend run build"
+  }
+}
